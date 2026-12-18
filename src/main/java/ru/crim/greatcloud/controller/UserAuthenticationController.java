@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import ru.crim.greatcloud.service.UserService;
 
+//TODO: Валидация при вводе
 @Controller
 @RequiredArgsConstructor
 public class UserAuthenticationController {
@@ -43,6 +44,6 @@ public class UserAuthenticationController {
             return "signUpPage";
         }
 
-        return "redirect:/loginPage";
+        return "redirect:/sign-in";
     }
 }

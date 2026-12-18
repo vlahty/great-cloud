@@ -1,0 +1,39 @@
+name: great-cloud
+
+services:
+
+  database:
+    container_name: database
+    image: 'postgres:16'
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - '5431:5432'
+    volumes:
+      - pgData:/var/lib/postgresql/data
+
+  minio:
+    container_name: minio
+    image: cgr.dev/chainguard/minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+
+  redis:
+    container_name: redis
+    image: redis
+    ports:
+      - '6379:6379'
+
+volumes:
+  pgData:
+  minio-data:
